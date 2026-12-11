@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/*
+ * Phase 1 baseline only.
+ * The full design-token system (colour, typography, spacing, radius,
+ * motion) is implemented in Phase 2.
+ */
+
+:root {
+  --background: #f2efe5;
+  --foreground: #092a1c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

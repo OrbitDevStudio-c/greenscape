@@ -32,3 +32,8 @@ export function formatAddress(): string {
   const a = siteConfig.contact.address;
   return [a.street, a.city, a.region, a.postalCode, a.country].filter(Boolean).join(", ");
 }
+
+/** True when `href` is the current page or one of its ancestors (for active nav states). */
+export function isActivePath(pathname: string, href: string): boolean {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}

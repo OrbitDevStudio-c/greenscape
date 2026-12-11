@@ -12,7 +12,7 @@ export interface NavItem {
 export interface ImageAsset {
   src: string;
   alt: string;
-  /** Optional photographer credit (e.g. for Unsplash attribution). */
+  /** Optional photographer credit. */
   credit?: string;
 }
 
@@ -26,26 +26,38 @@ export interface Feature {
   description: string;
 }
 
-export type ServiceSlug =
-  | "landscape-design-planning"
+/* ------------------------------------------------------------------ */
+/* Solutions                                                           */
+/* ------------------------------------------------------------------ */
+
+export type SolutionGroup = "landscape" | "agritech";
+
+export type SolutionSlug =
+  // Landscape & Outdoor
+  | "landscape-design"
   | "landscape-development"
   | "garden-design"
   | "garden-maintenance"
-  | "agricultural-solutions"
-  | "irrigation-solutions"
   | "lawn-development"
-  | "plantation-tree-services"
-  | "outdoor-space-development"
+  | "outdoor-living"
+  // Agriculture & Technology
+  | "smart-agriculture"
+  | "vertical-farming"
+  | "greenhouses"
+  | "smart-irrigation"
+  | "plantation"
   | "green-consultancy";
 
-export interface Service {
-  slug: ServiceSlug;
+export interface Solution {
+  slug: SolutionSlug;
+  group: SolutionGroup;
   title: string;
   /** One-line summary used on cards. */
   summary: string;
-  /** Intro paragraph shown under the service hero. */
+  /** Intro paragraph shown under the hero. */
   intro: string;
-  /** Longer description paragraphs. */
+  /** The problem this solution addresses. */
+  problem: string;
   description: string[];
   /** Lucide icon name, resolved in the UI layer. */
   icon: string;
@@ -55,42 +67,83 @@ export interface Service {
   benefits: Feature[];
   approach: Feature[];
   faqs: FaqItem[];
-  /** Slugs of related sample projects. */
   relatedProjects: string[];
   seo: { title: string; description: string };
 }
 
+/* ------------------------------------------------------------------ */
+/* Projects                                                            */
+/* ------------------------------------------------------------------ */
+
 export type ProjectCategory =
   | "residential"
   | "commercial"
-  | "garden"
   | "outdoor-living"
-  | "agricultural"
+  | "smart-agriculture"
+  | "vertical-farming"
+  | "greenhouse"
+  | "irrigation"
   | "plantation";
 
 export interface Project {
   slug: string;
   title: string;
   category: ProjectCategory;
-  /** Location placeholder — replace with real location when available. */
+  /** Location placeholder — replace with a real location when available. */
   location: string;
   projectType: string;
-  /** Short summary used on cards. */
   summary: string;
-  description: string[];
+  objectives: string[];
+  concept: string[];
+  proposedSolutions: string[];
   highlights: string[];
   cover: ImageAsset;
   gallery: ImageAsset[];
-  /** Related service slugs. */
-  services: ServiceSlug[];
-  /** Demonstration projects are labelled as "Concept project" in the UI. */
+  solutions: SolutionSlug[];
+  /** Demonstration projects are always labelled "Concept project" in the UI. */
   isSample: boolean;
 }
+
+/* ------------------------------------------------------------------ */
+/* Insights                                                            */
+/* ------------------------------------------------------------------ */
+
+export type ArticleCategory =
+  | "agri-tech"
+  | "smart-farming"
+  | "green-innovation"
+  | "sustainable-agriculture"
+  | "landscape-design"
+  | "future-of-farming";
+
+export interface Article {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: ArticleCategory;
+  /** ISO date (YYYY-MM-DD). */
+  publishedAt: string;
+  author: string;
+  cover: ImageAsset;
+  /** Body as simple blocks to keep content portable. */
+  body: ({ type: "p"; text: string } | { type: "h2"; text: string } | { type: "ul"; items: string[] })[];
+  featured?: boolean;
+}
+
+/* ------------------------------------------------------------------ */
+/* Trust content — always labelled as sample / illustrative           */
+/* ------------------------------------------------------------------ */
 
 export interface Testimonial {
   quote: string;
   name: string;
   role: string;
-  /** Sample testimonials are always labelled as such in the UI. */
   isSample: boolean;
+}
+
+export interface Statistic {
+  value: string;
+  label: string;
+  /** Illustrative metrics are always labelled as such in the UI. */
+  isIllustrative: boolean;
 }

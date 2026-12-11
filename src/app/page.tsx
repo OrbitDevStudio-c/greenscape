@@ -1,14 +1,29 @@
-import { siteConfig } from "@/config/site";
+import { images } from "@/data/images";
+import { PageHero } from "@/components/ui/page-hero";
+import { ButtonLink } from "@/components/ui/button";
 
 /**
- * Phase 1 foundation page. Replaced by the full homepage in Phase 3.
+ * Temporary homepage built from design-system components.
+ * Replaced by the full homepage in Phase 3.
  */
 export default function HomePage() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
-      <p className="text-sm uppercase tracking-[0.3em] text-[#6B9B54]">Project foundation</p>
-      <h1 className="text-4xl font-semibold text-[#153D2B] sm:text-5xl">{siteConfig.name}</h1>
-      <p className="max-w-md text-[#092A1C]/80">{siteConfig.tagline}</p>
-    </main>
+    <PageHero
+      eyebrow="Landscape × Agri-Tech"
+      title={
+        <>
+          Creating beautiful spaces. <em>Engineering</em> a greener future.
+        </>
+      }
+      lead="We bring landscape design, sustainable gardening and intelligent agricultural systems together to shape better outdoor and growing environments."
+      image={images.modernHomeGarden}
+    >
+      <ButtonLink href="/solutions" variant="accent" size="lg">
+        Explore our solutions
+      </ButtonLink>
+      <ButtonLink href="/contact" variant="ghost" size="lg">
+        Discuss your project
+      </ButtonLink>
+    </PageHero>
   );
 }

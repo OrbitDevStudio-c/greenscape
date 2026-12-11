@@ -1,5 +1,6 @@
 /**
  * GREENSCAPE — central business configuration.
+ * Positioning: landscape design × smart agriculture & green technology.
  *
  * ALL business details shown on the website come from this file.
  * The values below are DEMONSTRATION placeholders. Replace them with the
@@ -12,10 +13,10 @@
 
 export const siteConfig = {
   name: "GREENSCAPE",
-  legalName: "GREENSCAPE Landscape & Green Solutions",
+  legalName: "GREENSCAPE Landscape & Agri-Tech Solutions",
   tagline: "Innovating a Green World.",
   description:
-    "GREENSCAPE designs, builds and cares for outdoor environments — landscape design, garden development, agricultural solutions, irrigation and sustainable green consultancy for homes, businesses and institutions.",
+    "GREENSCAPE brings together landscape design and agricultural technology: gardens, outdoor spaces, smart farming, greenhouses, vertical farming and water-wise irrigation, planned for homes, businesses and institutions.",
 
   /** Absolute production URL. Set NEXT_PUBLIC_SITE_URL in the environment. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
@@ -60,7 +61,7 @@ export const siteConfig = {
   },
 
   announcement: {
-    message: "Free initial consultation for residential and commercial landscape projects.",
+    message: "Landscape craft meets agricultural technology. Plan your next green project with us.",
     ctaLabel: "Book a consultation",
     ctaHref: "/contact",
   },

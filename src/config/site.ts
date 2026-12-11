@@ -1,6 +1,7 @@
 /**
  * GREENSCAPE — central business configuration.
- * Positioning: landscape design × smart agriculture & green technology.
+ * Positioning: a plant nursery at the core, with landscape design and
+ * green-technology services built on the plants it grows.
  *
  * ALL business details shown on the website come from this file.
  * The values below are DEMONSTRATION placeholders. Replace them with the
@@ -13,15 +14,15 @@
 
 export const siteConfig = {
   name: "GREENSCAPE",
-  legalName: "GREENSCAPE Landscape & Agri-Tech Solutions",
+  legalName: "GREENSCAPE Nursery & Green Solutions",
   tagline: "Innovating a Green World.",
   description:
-    "GREENSCAPE brings together landscape design and agricultural technology: gardens, outdoor spaces, smart farming, greenhouses, vertical farming and water-wise irrigation, planned for homes, businesses and institutions.",
+    "GREENSCAPE is a plant nursery and green-solutions company: indoor and outdoor plants, saplings and bulk supply, landscape design and care, greenhouses and water-wise irrigation for homes, businesses and institutions.",
 
   /** Absolute production URL. Set NEXT_PUBLIC_SITE_URL in the environment. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
 
-  locale: "en",
+  locale: "en-IN",
 
   /** Marks the site as a demonstration build (sample projects, sample testimonials). */
   isDemo: true,
@@ -60,9 +61,15 @@ export const siteConfig = {
     pinterest: "",
   },
 
+  /** Website credit shown in the footer. */
+  credit: {
+    label: "OrbitDevStudio",
+    url: "https://orbit-dev-studio.vercel.app/",
+  },
+
   announcement: {
-    message: "Landscape craft meets agricultural technology. Plan your next green project with us.",
-    ctaLabel: "Book a consultation",
+    message: "Fresh nursery stock every season: indoor plants, ornamentals and saplings.",
+    ctaLabel: "Plan a visit",
     ctaHref: "/contact",
   },
 } as const;

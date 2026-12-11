@@ -30,30 +30,36 @@ export interface Feature {
 /* Solutions                                                           */
 /* ------------------------------------------------------------------ */
 
-export type SolutionGroup = "landscape" | "agritech";
+export type SolutionGroup = "nursery" | "landscape" | "green-tech";
 
 export type SolutionSlug =
-  // Landscape & Outdoor
+  // Nursery
+  | "indoor-plants"
+  | "outdoor-plants"
+  | "saplings-trees"
+  | "bulk-supply"
+  // Landscape & Garden
   | "landscape-design"
-  | "landscape-development"
-  | "garden-design"
   | "garden-maintenance"
   | "lawn-development"
   | "outdoor-living"
-  // Agriculture & Technology
-  | "smart-agriculture"
-  | "vertical-farming"
+  // Green Technology
   | "greenhouses"
   | "smart-irrigation"
-  | "plantation"
+  | "vertical-farming"
   | "green-consultancy";
 
-export interface Solution {
+/** Card-level solution data (used on the homepage, footer and listings). */
+export interface SolutionSummary {
   slug: SolutionSlug;
   group: SolutionGroup;
   title: string;
-  /** One-line summary used on cards. */
   summary: string;
+  image: ImageAsset;
+}
+
+/** Full solution page content (Phase 5). */
+export interface Solution extends SolutionSummary {
   /** Intro paragraph shown under the hero. */
   intro: string;
   /** The problem this solution addresses. */
@@ -61,7 +67,6 @@ export interface Solution {
   description: string[];
   /** Lucide icon name, resolved in the UI layer. */
   icon: string;
-  hero: ImageAsset;
   gallery: ImageAsset[];
   features: Feature[];
   benefits: Feature[];
@@ -78,30 +83,34 @@ export interface Solution {
 export type ProjectCategory =
   | "residential"
   | "commercial"
+  | "institutional"
   | "outdoor-living"
-  | "smart-agriculture"
-  | "vertical-farming"
+  | "nursery"
   | "greenhouse"
-  | "irrigation"
   | "plantation";
 
-export interface Project {
+/** Card-level project data. */
+export interface ProjectSummary {
   slug: string;
   title: string;
   category: ProjectCategory;
-  /** Location placeholder — replace with a real location when available. */
+  /** Location placeholder: replace with a real location when available. */
   location: string;
-  projectType: string;
   summary: string;
+  cover: ImageAsset;
+  /** Demonstration projects are always labelled "Concept project" in the UI. */
+  isSample: boolean;
+}
+
+/** Full project page content (Phase 7). */
+export interface Project extends ProjectSummary {
+  projectType: string;
   objectives: string[];
   concept: string[];
   proposedSolutions: string[];
   highlights: string[];
-  cover: ImageAsset;
   gallery: ImageAsset[];
   solutions: SolutionSlug[];
-  /** Demonstration projects are always labelled "Concept project" in the UI. */
-  isSample: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -109,22 +118,27 @@ export interface Project {
 /* ------------------------------------------------------------------ */
 
 export type ArticleCategory =
-  | "agri-tech"
-  | "smart-farming"
-  | "green-innovation"
-  | "sustainable-agriculture"
+  | "plant-care"
+  | "nursery-guides"
   | "landscape-design"
-  | "future-of-farming";
+  | "smart-growing"
+  | "sustainability";
 
-export interface Article {
+/** Card-level article data. */
+export interface ArticleSummary {
   slug: string;
   title: string;
   excerpt: string;
   category: ArticleCategory;
   /** ISO date (YYYY-MM-DD). */
   publishedAt: string;
-  author: string;
+  readingMinutes: number;
   cover: ImageAsset;
+}
+
+/** Full article content (Phase 8). */
+export interface Article extends ArticleSummary {
+  author: string;
   /** Body as simple blocks to keep content portable. */
   body: ({ type: "p"; text: string } | { type: "h2"; text: string } | { type: "ul"; items: string[] })[];
   featured?: boolean;
@@ -142,7 +156,9 @@ export interface Testimonial {
 }
 
 export interface Statistic {
-  value: string;
+  /** Numeric part, animated on scroll. */
+  value: number;
+  suffix?: string;
   label: string;
   /** Illustrative metrics are always labelled as such in the UI. */
   isIllustrative: boolean;

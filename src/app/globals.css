@@ -200,3 +200,104 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =====================================================================
+   MOTION LIBRARY (Phase 3)
+   Pure CSS where possible; every effect is disabled by the
+   reduced-motion block above (durations collapse to ~0).
+   ===================================================================== */
+
+/* Masked line reveal for headlines: wrap each line in .line-mask > .line-inner */
+@keyframes line-up {
+  from { transform: translate3d(0, 105%, 0); }
+  to { transform: none; }
+}
+.line-mask {
+  display: block;
+  overflow: hidden;
+  /* room for descenders and italic overhang */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-inner {
+  display: block;
+  animation: line-up 1.25s var(--ease-brand) both;
+  animation-delay: var(--line-delay, 0ms);
+}
+
+/* Infinite marquee: content is duplicated once, track moves by -50% */
+@keyframes marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@utility animate-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+/* SVG stroke drawing, triggered when a parent Reveal becomes visible */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] .draw-stroke {
+    stroke-dasharray: var(--path-length, 1000);
+    stroke-dashoffset: var(--path-length, 1000);
+    transition: stroke-dashoffset 2.2s var(--ease-in-out-soft) 0.2s;
+  }
+  [data-reveal][data-visible="true"] .draw-stroke {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Scroll-driven parallax (progressive enhancement: Chromium today,
+   static elsewhere). Applied to an image wrapper taller than its frame. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes parallax-y {
+      from { transform: translate3d(0, -8%, 0); }
+      to { transform: translate3d(0, 8%, 0); }
+    }
+    .parallax {
+      animation: parallax-y linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes hero-drift {
+      to { transform: translate3d(0, 18%, 0) scale(1.06); }
+    }
+    .hero-parallax {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    @keyframes fade-out-up {
+      to { opacity: 0; transform: translate3d(0, -12%, 0); }
+    }
+    .hero-content-scroll {
+      animation: fade-out-up linear both;
+      animation-timeline: scroll(root);
+      animation-range: 10vh 85vh;
+    }
+  }
+}
+
+/* Gentle scroll cue */
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(200%); }
+}
+@utility animate-scroll-cue {
+  animation: scroll-cue 2.2s var(--ease-in-out-soft) infinite;
+}
+
+/* Image hover zoom used by cards (parent needs .group) */
+@utility img-zoom {
+  transition: transform 1.2s var(--ease-brand);
+  .group:hover & {
+    transform: scale(1.06);
+  }
+}
+
+/* Hide scrollbars on horizontal carousels while keeping them scrollable */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -122,7 +122,7 @@ export function SiteHeader() {
         >
           <div className="container-site flex h-(--spacing-header) items-center justify-between gap-6">
             <Link href="/" aria-label={`${siteConfig.name} home`} className="relative z-10 rounded-md">
-              <Logo tone={solid ? "dark" : "light"} />
+              <Logo tone={solid ? "dark" : "light"} priority />
             </Link>
 
             <nav aria-label="Main" className="hidden xl:block">

@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Heart, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { footerCompanyNav, footerSolutionGroups, legalNav } from "@/config/navigation";
 import { formatAddress, mailtoUrl, telUrl, whatsappUrl } from "@/lib/utils";
 import { Logo } from "@/components/ui/logo";
-import { ButtonLink } from "@/components/ui/button";
 import { ContourPattern } from "@/components/ui/contour-pattern";
 import { CopyrightYear } from "./copyright-year";
 
@@ -20,43 +19,25 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
   return <h2 className="label-caps mb-5 text-sage">{children}</h2>;
 }
 
-const linkClass =
-  "text-beige/75 transition-colors duration-300 hover:text-lime";
+const linkClass = "text-beige/75 transition-colors duration-300 hover:text-lime";
 
 export function SiteFooter() {
   const socials = (Object.entries(siteConfig.social) as [keyof typeof siteConfig.social, string][]).filter(
     ([, url]) => url,
   );
+  const { contact } = siteConfig;
 
   return (
-    <footer data-tone="dark" className="relative isolate overflow-hidden bg-ink text-beige">
+    <footer data-tone="dark" className="relative isolate mt-6 overflow-hidden bg-ink text-beige md:mt-10">
       <ContourPattern className="text-sage opacity-[0.06]" />
 
-      {/* Lead-in */}
-      <div className="container-site border-b border-line-dark py-16 md:py-20">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <p className="max-w-2xl font-display text-display-md text-beige">
-            Have a landscape, garden or growing project in mind?{" "}
-            <em className="font-serif font-normal text-lime italic">Let&rsquo;s talk it through.</em>
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href="/contact" variant="accent" size="lg">
-              Start your project
-            </ButtonLink>
-            <ButtonLink href={whatsappUrl()} external variant="ghost" size="lg" icon={<MessageCircle className="size-4" />}>
-              WhatsApp
-            </ButtonLink>
-          </div>
-        </div>
-      </div>
-
-      {/* Link grid */}
-      <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-3">
+      {/* Brand + contact */}
+      <div className="container-site grid gap-12 border-b border-line-dark py-16 md:py-20 lg:grid-cols-12">
+        <div className="lg:col-span-5">
           <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-block rounded-md">
             <Logo tone="light" showTagline />
           </Link>
-          <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-beige/70">{siteConfig.description}</p>
+          <p className="mt-6 max-w-md text-[0.9375rem] leading-relaxed text-beige/70">{siteConfig.description}</p>
           {socials.length > 0 ? (
             <ul className="mt-8 flex flex-wrap gap-2" aria-label="Social media">
               {socials.map(([key, url]) => (
@@ -76,7 +57,48 @@ export function SiteFooter() {
           ) : null}
         </div>
 
-        <nav aria-label="Company" className="lg:col-span-2">
+        <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
+          <div>
+            <FooterHeading>Get in touch</FooterHeading>
+            <address className="space-y-4 text-[0.9375rem] not-italic">
+              <a href={telUrl()} className={`flex items-start gap-3 ${linkClass}`}>
+                <Phone className="mt-0.5 size-4 shrink-0 text-sage" aria-hidden="true" />
+                {contact.phoneDisplay}
+              </a>
+              <a href={mailtoUrl()} className={`flex items-start gap-3 [overflow-wrap:anywhere] ${linkClass}`}>
+                <Mail className="mt-0.5 size-4 shrink-0 text-sage" aria-hidden="true" />
+                {contact.email}
+              </a>
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={`flex items-start gap-3 ${linkClass}`}>
+                <MessageCircle className="mt-0.5 size-4 shrink-0 text-sage" aria-hidden="true" />
+                Chat on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <p className="flex items-start gap-3 text-beige/75">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-sage" aria-hidden="true" />
+                {formatAddress()}
+              </p>
+            </address>
+          </div>
+          <div>
+            <FooterHeading>Nursery hours</FooterHeading>
+            <ul className="space-y-3 text-[0.9375rem]">
+              {contact.hours.map((h) => (
+                <li key={h.days} className="flex items-start gap-3 text-beige/75">
+                  <Clock className="mt-0.5 size-4 shrink-0 text-sage" aria-hidden="true" />
+                  <span>
+                    <span className="block text-beige">{h.days}</span>
+                    {h.time}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Link columns */}
+      <div className="container-site grid grid-cols-2 gap-10 py-14 md:grid-cols-4">
+        <nav aria-label="Company">
           <FooterHeading>Company</FooterHeading>
           <ul className="space-y-3 text-[0.9375rem]">
             {footerCompanyNav.map((item) => (
@@ -88,9 +110,8 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-
         {footerSolutionGroups.map((group) => (
-          <nav key={group.title} aria-label={group.title} className="lg:col-span-2">
+          <nav key={group.title} aria-label={group.title}>
             <FooterHeading>{group.title}</FooterHeading>
             <ul className="space-y-3 text-[0.9375rem]">
               {group.items.map((item) => (
@@ -103,24 +124,6 @@ export function SiteFooter() {
             </ul>
           </nav>
         ))}
-
-        <div className="lg:col-span-3">
-          <FooterHeading>Contact</FooterHeading>
-          <address className="space-y-4 text-[0.9375rem] not-italic">
-            <a href={telUrl()} className={`flex items-start gap-3 ${linkClass}`}>
-              <Phone className="mt-0.5 size-4 shrink-0 text-sage" aria-hidden="true" />
-              {siteConfig.contact.phoneDisplay}
-            </a>
-            <a href={mailtoUrl()} className={`flex items-start gap-3 [overflow-wrap:anywhere] ${linkClass}`}>
-              <Mail className="mt-0.5 size-4 shrink-0 text-sage" aria-hidden="true" />
-              {siteConfig.contact.email}
-            </a>
-            <p className="flex items-start gap-3 text-beige/75">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-sage" aria-hidden="true" />
-              {formatAddress()}
-            </p>
-          </address>
-        </div>
       </div>
 
       {/* Signature wordmark: sized in vw so it always spans, never overflows, the container */}
@@ -130,17 +133,27 @@ export function SiteFooter() {
         </p>
       </div>
 
-      {/* Legal */}
-      <div className="container-site flex flex-col gap-4 py-8 text-[0.8125rem] text-beige/55 md:flex-row md:items-center md:justify-between">
+      {/* Legal + credit */}
+      <div className="container-site grid gap-4 py-8 text-[0.8125rem] text-beige/55 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
         <p>
           &copy; <CopyrightYear /> {siteConfig.legalName}. All rights reserved.
+          {siteConfig.isDemo ? (
+            <span className="mt-1 block">Demonstration website: projects, testimonials and figures are samples.</span>
+          ) : null}
         </p>
-        {siteConfig.isDemo ? (
-          <p className="md:text-center">
-            Demonstration website: projects, testimonials and figures are illustrative samples.
-          </p>
-        ) : null}
-        <ul className="flex gap-6">
+        <p className="lg:text-center">
+          Made with <Heart className="inline size-3.5 -translate-y-px fill-lime text-lime" aria-label="love" /> in India by{" "}
+          <a
+            href={siteConfig.credit.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-beige/85 underline decoration-lime/50 underline-offset-4 transition-colors hover:text-lime"
+          >
+            {siteConfig.credit.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+        <ul className="flex gap-6 lg:justify-end">
           {legalNav.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="transition-colors hover:text-lime">

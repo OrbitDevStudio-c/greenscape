@@ -1,11 +1,11 @@
+import Image from "next/image";
 import { useId } from "react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 /**
- * GREENSCAPE mark: a leaf whose interior is cut by terrace / crop-row
- * contour lines, joining landscape form and agricultural precision.
- * The lines are a true mask, so the mark works on any background.
+ * Decorative leaf glyph (contour-cut leaf) used as a separator motif,
+ * e.g. in the plant ticker. The official logo is the <Logo> component below.
  */
 export function LogoMark({ className, dotClassName }: { className?: string; dotClassName?: string }) {
   const maskId = `gs-leaf-${useId().replace(/:/g, "")}`;
@@ -32,24 +32,33 @@ interface LogoProps {
   /** light = for dark backgrounds; dark = for light backgrounds. */
   tone?: "light" | "dark";
   showTagline?: boolean;
+  /** Load eagerly (header logo is above the fold). */
+  priority?: boolean;
 }
 
-export function Logo({ className, tone = "dark", showTagline = false }: LogoProps) {
+/**
+ * Official GREENSCAPE logo (public/brand). Two versions:
+ *  - logo.png        original colours, for light surfaces
+ *  - logo-light.png  navy ink turned beige, greens brightened, for dark surfaces
+ */
+export function Logo({ className, tone = "dark", showTagline = false, priority = false }: LogoProps) {
   const isLight = tone === "light";
   return (
-    <span className={cn("inline-flex items-center gap-2.5", isLight ? "text-beige" : "text-ink", className)}>
-      <LogoMark
-        className={cn("size-9", isLight ? "text-beige" : "text-forest")}
-        dotClassName={isLight ? "fill-lime" : "fill-leaf"}
+    <span className={cn("inline-flex flex-col", className)}>
+      <Image
+        src={isLight ? "/brand/logo-light.png" : "/brand/logo.png"}
+        alt={siteConfig.name}
+        width={960}
+        height={231}
+        sizes="200px"
+        loading={priority ? "eager" : "lazy"}
+        className="h-9 w-auto md:h-10"
       />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.0625rem] font-semibold tracking-[0.22em]">{siteConfig.name}</span>
-        {showTagline ? (
-          <span className={cn("mt-1.5 font-serif text-[0.875rem] italic", isLight ? "text-sage" : "text-earth-ink")}>
-            {siteConfig.tagline}
-          </span>
-        ) : null}
-      </span>
+      {showTagline ? (
+        <span className={cn("mt-2 font-serif text-[0.875rem] italic", isLight ? "text-sage" : "text-earth-ink")}>
+          {siteConfig.tagline}
+        </span>
+      ) : null}
     </span>
   );
 }

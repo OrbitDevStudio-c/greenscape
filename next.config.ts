@@ -22,15 +22,13 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
 
   images: {
-    // Serve AVIF where supported, WebP as fallback.
-    formats: ["image/avif", "image/webp"],
+    // WebP: broad support and fast to encode on first request.
+    formats: ["image/webp"],
     // Required since Next.js 16: explicit allowlist of quality values.
     qualities: [60, 75, 85],
-    // Remote photography source (Unsplash License – free for commercial use).
-    // Replace or extend when the client supplies their own photography.
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
-    ],
+    // Photography is self-hosted in /public/images. To load a client's CDN
+    // instead, add it here, e.g. { protocol: "https", hostname: "cdn.example.com" }.
+    remotePatterns: [],
     // Largest rendered width is a full-bleed hero; 2560 covers 1440px @2x displays.
     deviceSizes: [640, 750, 828, 1080, 1280, 1600, 1920, 2560],
     minimumCacheTTL: 60 * 60 * 24 * 30,

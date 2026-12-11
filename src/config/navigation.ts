@@ -1,4 +1,5 @@
 import type { NavItem } from "@/types";
+import { solutionGroups, solutionHref, solutionsByGroup } from "@/data/solutions";
 
 /** Primary site navigation (header + mobile menu). Home is the logo link. */
 export const mainNav: NavItem[] = [
@@ -27,35 +28,11 @@ export const footerCompanyNav: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-/**
- * Footer: solution links, grouped by discipline.
- * Phase 5 derives these from `src/data/solutions.ts`; until then they are
- * listed here so the footer is complete.
- */
-export const footerSolutionGroups: { title: string; items: NavItem[] }[] = [
-  {
-    title: "Landscape & Outdoor",
-    items: [
-      { label: "Landscape Design", href: "/solutions/landscape-design" },
-      { label: "Landscape Development", href: "/solutions/landscape-development" },
-      { label: "Garden Design", href: "/solutions/garden-design" },
-      { label: "Garden Maintenance", href: "/solutions/garden-maintenance" },
-      { label: "Lawn Development", href: "/solutions/lawn-development" },
-      { label: "Outdoor Living", href: "/solutions/outdoor-living" },
-    ],
-  },
-  {
-    title: "Agriculture & Technology",
-    items: [
-      { label: "Smart Agriculture", href: "/solutions/smart-agriculture" },
-      { label: "Vertical Farming", href: "/solutions/vertical-farming" },
-      { label: "Greenhouses", href: "/solutions/greenhouses" },
-      { label: "Smart Irrigation", href: "/solutions/smart-irrigation" },
-      { label: "Plantation & Trees", href: "/solutions/plantation" },
-      { label: "Green Consultancy", href: "/solutions/green-consultancy" },
-    ],
-  },
-];
+/** Footer: solution links, grouped by discipline (derived from the solutions data). */
+export const footerSolutionGroups: { title: string; items: NavItem[] }[] = solutionGroups.map((g) => ({
+  title: g.title,
+  items: solutionsByGroup(g.id).map((s) => ({ label: s.title, href: solutionHref(s.slug) })),
+}));
 
 /** Legal links (pages delivered in Phase 10). */
 export const legalNav: NavItem[] = [

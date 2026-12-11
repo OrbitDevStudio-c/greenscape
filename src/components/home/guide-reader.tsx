@@ -32,7 +32,7 @@ export function GuideReader() {
             <Image src={article.cover.src} alt={article.cover.alt} fill sizes="(min-width: 640px) 900px, 100vw" className="animate-hero-settle object-cover" />
           </div>
           <div className="mx-auto max-w-2xl px-6 py-10 sm:px-10 sm:py-14">
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink/55">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink/65">
               <span className="label-caps text-leaf-ink">{articleCategoryLabels[article.category]}</span>
               <span aria-hidden="true">·</span>
               <time dateTime={article.publishedAt}>{dateFormat.format(new Date(article.publishedAt))}</time>

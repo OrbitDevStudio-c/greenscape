@@ -36,7 +36,7 @@ export function ProjectViewer() {
             </div>
           </div>
           <div className="flex flex-col p-6 sm:p-10">
-            <p className="flex items-center gap-1.5 text-sm text-ink/55">
+            <p className="flex items-center gap-1.5 text-sm text-ink/65">
               <MapPin className="size-4" aria-hidden="true" />
               {project.location}
             </p>

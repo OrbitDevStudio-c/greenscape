@@ -33,7 +33,7 @@ export function Breadcrumbs({
 
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className={cn("flex flex-wrap items-center gap-1.5 text-sm", dark ? "text-beige/70" : "text-ink/60")}>
+      <ol className={cn("flex flex-wrap items-center gap-1.5 text-sm", dark ? "text-beige/70" : "text-ink/70")}>
         {trail.map((item, i) => {
           const isLast = i === trail.length - 1;
           return (

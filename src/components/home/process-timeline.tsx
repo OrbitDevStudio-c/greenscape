@@ -81,7 +81,7 @@ export function ProcessTimeline({ steps }: { steps: Feature[] }) {
                     "relative z-10 inline-flex size-10 items-center justify-center rounded-full border font-display text-sm transition-all duration-500 ease-brand",
                     selected && "scale-110 border-ink bg-ink text-lime shadow-lift",
                     done && "border-leaf bg-leaf text-white",
-                    !selected && !done && "border-line-strong bg-white text-ink/60 group-hover:border-ink group-hover:text-ink",
+                    !selected && !done && "border-line-strong bg-white text-ink/70 group-hover:border-ink group-hover:text-ink",
                   )}
                 >
                   {i + 1}
@@ -89,7 +89,7 @@ export function ProcessTimeline({ steps }: { steps: Feature[] }) {
                 <span
                   className={cn(
                     "font-display text-[0.9375rem] transition-colors duration-300",
-                    selected ? "text-ink" : "text-ink/55 group-hover:text-ink",
+                    selected ? "text-ink" : "text-ink/65 group-hover:text-ink",
                   )}
                 >
                   {s.title}
@@ -105,9 +105,13 @@ export function ProcessTimeline({ steps }: { steps: Feature[] }) {
           aria-labelledby={`step-tab-${active}`}
           className="mt-14 grid grid-cols-12 items-center gap-8 rounded-panel border border-line bg-white p-10 lg:p-14"
         >
-          <p key={`n-${active}`} aria-hidden="true" className="animate-rise-in col-span-3 font-display text-[clamp(5rem,9vw,9rem)] leading-none tracking-[-0.06em] text-leaf/25">
-            {String(active + 1).padStart(2, "0")}
-          </p>
+          {/* Decorative numeral rendered via CSS content: purely visual, not text */}
+          <p
+            key={`n-${active}`}
+            aria-hidden="true"
+            data-n={String(active + 1).padStart(2, "0")}
+            className="animate-rise-in col-span-3 font-display text-[clamp(5rem,9vw,9rem)] leading-none tracking-[-0.06em] text-leaf/25 before:content-[attr(data-n)]"
+          />
           <div key={`c-${active}`} className="animate-rise-in col-span-7">
             <p className="label-caps text-earth-ink">
               Stage {active + 1} of {steps.length}

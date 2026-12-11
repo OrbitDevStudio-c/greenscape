@@ -68,7 +68,7 @@ export function HomeContact() {
           {/* Form */}
           <Reveal className="p-6 sm:p-10 lg:p-12">
             <h3 className="font-display text-2xl tracking-[-0.02em]">Tell us about your project</h3>
-            <p className="mt-2 mb-8 text-[0.9375rem] text-ink/60">We usually reply within one working day.</p>
+            <p className="mt-2 mb-8 text-[0.9375rem] text-ink/70">We usually reply within one working day.</p>
             <ContactForm />
           </Reveal>
         </div>

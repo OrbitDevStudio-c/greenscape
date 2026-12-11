@@ -19,8 +19,14 @@ export const siteConfig = {
   description:
     "GREENSCAPE is a plant nursery and green-solutions company: indoor and outdoor plants, saplings and bulk supply, landscape design and care, greenhouses and water-wise irrigation for homes, businesses and institutions.",
 
-  /** Absolute production URL. Set NEXT_PUBLIC_SITE_URL in the environment. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  /**
+   * Absolute production URL, used for canonical links, Open Graph, sitemap and robots.
+   * NEXT_PUBLIC_SITE_URL wins; on Vercel the production domain is used automatically.
+   */
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+  ).replace(/\/$/, ""),
 
   locale: "en-IN",
 

@@ -118,7 +118,7 @@ export function ContactForm() {
         {err("phone")}
       </label>
       <label className="block text-sm font-medium">
-        Email <span className="font-normal text-ink/50">(optional)</span>
+        Email <span className="font-normal text-ink/65">(optional)</span>
         <input {...register("email")} {...a11y("email")} type="email" autoComplete="email" className={field} />
         {err("email")}
       </label>
@@ -135,11 +135,11 @@ export function ContactForm() {
         {err("interest")}
       </label>
       <label className="block text-sm font-medium">
-        Location <span className="font-normal text-ink/50">(optional)</span>
+        Location <span className="font-normal text-ink/65">(optional)</span>
         <input {...register("location")} autoComplete="address-level2" placeholder="City or area" className={field} />
       </label>
       <label className="block text-sm font-medium">
-        Budget <span className="font-normal text-ink/50">(optional)</span>
+        Budget <span className="font-normal text-ink/65">(optional)</span>
         <select {...register("budget")} className={field}>
           <option value="">Prefer not to say</option>
           <option>Just a few plants</option>
@@ -172,7 +172,7 @@ export function ContactForm() {
           Send by email
         </button>
       </div>
-      <p className="text-sm text-ink/55 sm:col-span-2" aria-live="polite">
+      <p className="text-sm text-ink/65 sm:col-span-2" aria-live="polite">
         {opened
           ? `Your message is ready in ${opened === "whatsapp" ? "WhatsApp" : "your email app"}. Please press send there to deliver it.`
           : "Nothing is stored on this website. Your message opens in WhatsApp or your email app, ready for you to send."}

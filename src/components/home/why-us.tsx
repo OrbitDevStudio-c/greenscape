@@ -41,7 +41,7 @@ export function HomeWhyUs() {
               key={item.title}
               className="group grid grid-cols-[3.5rem_1fr] gap-4 border-t border-line py-9 first:border-t-0 first:pt-0 md:grid-cols-[6rem_1fr] md:py-11 lg:first:pt-2"
             >
-              <span className="font-display text-display-md text-line-strong transition-colors duration-500 group-hover:text-leaf">
+              <span className="font-display text-display-md text-leaf transition-colors duration-500 group-hover:text-leaf-ink">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>

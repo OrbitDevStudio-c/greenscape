@@ -16,6 +16,7 @@ import { HomeInsights } from "@/components/home/insights";
 import { HomeGallery } from "@/components/home/gallery-section";
 import { HomeFaq } from "@/components/home/faq";
 import { HomeContact } from "@/components/home/contact";
+import { HomeJsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
   title: { absolute: `${siteConfig.name}: Plant Nursery, Landscape Design & Green Solutions` },
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <HomeJsonLd />
       <HomeHero />
       <PlantTicker />
       <HomeIntro />

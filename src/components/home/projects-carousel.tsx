@@ -110,7 +110,7 @@ export function ProjectsCarousel({ projects }: { projects: ProjectSummary[] }) {
                 </div>
               </div>
               <div className="mt-5 flex flex-1 flex-col">
-                <p className="flex items-center gap-1.5 text-xs text-ink/55">
+                <p className="flex items-center gap-1.5 text-xs text-ink/65">
                   <MapPin className="size-3.5" aria-hidden="true" />
                   {p.location}
                 </p>

@@ -45,7 +45,7 @@ export function HomeInsights() {
                   />
                 </div>
                 <div>
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink/55">
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink/65">
                     <span className="label-caps text-leaf-ink">{articleCategoryLabels[a.category]}</span>
                     <span aria-hidden="true">·</span>
                     <time dateTime={a.publishedAt}>{dateFormat.format(new Date(a.publishedAt))}</time>

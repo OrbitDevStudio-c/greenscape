@@ -26,6 +26,7 @@ export const projects: ProjectSummary[] = [
     summary:
       "A layered private garden built around a mature shade tree, with nursery-grown understorey planting and soft evening lighting.",
     cover: images.modernHomeGarden,
+    highlights: ["Layered understorey planting beneath an existing tree","Soft uplighting for evening use","Drip irrigation zoned for shade and sun"],
     isSample: true,
   },
   {
@@ -36,6 +37,7 @@ export const projects: ProjectSummary[] = [
     summary:
       "A shaded pedestrian avenue concept for an education campus, using native saplings planted in phases from our nursery.",
     cover: images.forestLight,
+    highlights: ["Native shade trees planted in phases","Seating pockets under the canopy","Aftercare plan for the first three monsoons"],
     isSample: true,
   },
   {
@@ -46,6 +48,7 @@ export const projects: ProjectSummary[] = [
     summary:
       "Low-water, salt-tolerant planting and clean lines that frame a contemporary pool terrace without crowding it.",
     cover: images.villaPoolGarden,
+    highlights: ["Salt- and splash-tolerant species","Clean planter lines that frame the water","Low-water palette with mulched beds"],
     isSample: true,
   },
   {
@@ -56,6 +59,7 @@ export const projects: ProjectSummary[] = [
     summary:
       "A protected propagation concept with shade control and misting, designed to raise uniform seedlings year-round.",
     cover: images.seedlingTray,
+    highlights: ["Shade-net and misting zones","Benching laid out for workflow","Separate hardening-off area before dispatch"],
     isSample: true,
   },
   {
@@ -66,8 +70,10 @@ export const projects: ProjectSummary[] = [
     summary:
       "A phased native-tree plantation plan with sapling supply, planting days and an aftercare schedule for survival.",
     cover: images.saplingInHands,
+    highlights: ["Species mix chosen for local conditions","Planting-day logistics and volunteer briefing","Survival checks and replacement schedule"],
     isSample: true,
   },
 ];
 
-export const projectHref = (slug: string) => `/projects/${slug}`;
+/** In-page anchor that opens the project detail panel (one-page site). */
+export const projectHref = (slug: string) => `#project-${slug}`;

@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name}: Landscape Design & Smart Agriculture`,
+    default: `${siteConfig.name}: Plant Nursery, Landscape Design & Green Solutions`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

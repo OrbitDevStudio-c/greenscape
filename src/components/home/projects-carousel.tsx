@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { projectCategoryLabels, projectHref } from "@/data/projects";
@@ -87,22 +86,22 @@ export function ProjectsCarousel({ projects }: { projects: ProjectSummary[] }) {
         className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] pb-2 [--gutter:clamp(1.25rem,0.6rem+2.8vw,3rem)] md:cursor-grab md:active:cursor-grabbing"
         aria-label="Featured concept projects"
       >
-        {projects.map((p, i) => (
+        {projects.map((p) => (
           <li
             key={p.slug}
             className={cn(
               "shrink-0 snap-start",
-              i === 0 ? "w-[86%] md:w-[62%] lg:w-[48%]" : "w-[78%] md:w-[44%] lg:w-[32%]",
+              "w-[84%] sm:w-[60%] md:w-[46%] lg:w-[36%]",
             )}
           >
-            <Link href={projectHref(p.slug)} draggable={false} className="group block">
-              <div className={cn("relative overflow-hidden rounded-card bg-forest", i === 0 ? "aspect-[4/3]" : "aspect-[4/5]")}>
+            <a href={projectHref(p.slug)} draggable={false} className="group flex h-full flex-col">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-forest">
                 <Image
                   src={p.cover.src}
                   alt={p.cover.alt}
                   fill
                   draggable={false}
-                  sizes={i === 0 ? "(min-width: 1024px) 48vw, 86vw" : "(min-width: 1024px) 32vw, 78vw"}
+                  sizes="(min-width: 1024px) 36vw, (min-width: 640px) 60vw, 84vw"
                   className="img-zoom object-cover"
                 />
                 <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2">
@@ -110,19 +109,21 @@ export function ProjectsCarousel({ projects }: { projects: ProjectSummary[] }) {
                   {p.isSample ? <DemoLabel kind="concept" tone="overlay" /> : null}
                 </div>
               </div>
-              <div className="mt-5 flex items-start justify-between gap-6">
-                <div>
-                  <h3 className="font-display text-2xl tracking-[-0.02em] transition-colors duration-300 group-hover:text-leaf-ink">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 max-w-md text-[0.9375rem] text-ink/65">{p.summary}</p>
-                </div>
-                <p className="mt-1.5 flex shrink-0 items-center gap-1.5 text-xs text-ink/55">
+              <div className="mt-5 flex flex-1 flex-col">
+                <p className="flex items-center gap-1.5 text-xs text-ink/55">
                   <MapPin className="size-3.5" aria-hidden="true" />
                   {p.location}
                 </p>
+                <h3 className="mt-2 font-display text-2xl tracking-[-0.02em] transition-colors duration-300 group-hover:text-leaf-ink">
+                  {p.title}
+                </h3>
+                <p className="mt-2 line-clamp-3 text-[0.9375rem] text-ink/65">{p.summary}</p>
+                <span className="label-caps mt-4 inline-flex items-center gap-2 text-leaf-ink">
+                  View concept
+                  <ArrowRight aria-hidden="true" className="size-3.5 transition-transform duration-500 ease-brand group-hover:translate-x-1" />
+                </span>
               </div>
-            </Link>
+            </a>
           </li>
         ))}
       </ul>

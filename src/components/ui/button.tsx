@@ -109,7 +109,8 @@ export function ButtonLink({
   );
 
   const hrefString = typeof href === "string" ? href : href.pathname ?? "/";
-  const isProtocolLink = /^(https?:|mailto:|tel:)/.test(hrefString);
+  // In-page anchors and protocol links render a plain <a> (no route prefetch).
+  const isProtocolLink = /^(https?:|mailto:|tel:|#)/.test(hrefString);
 
   if (external || isProtocolLink) {
     return (

@@ -70,7 +70,7 @@ export const siteConfig = {
   announcement: {
     message: "Fresh nursery stock every season: indoor plants, ornamentals and saplings.",
     ctaLabel: "Plan a visit",
-    ctaHref: "/contact",
+    ctaHref: "#contact",
   },
 } as const;
 

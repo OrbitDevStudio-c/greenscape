@@ -9,7 +9,7 @@ import { TextLink } from "@/components/ui/text-link";
 /** Brand introduction: scroll-lit statement with an overlapping image composition. */
 export function HomeIntro() {
   return (
-    <Section id="intro" tone="beige">
+    <Section id="about" tone="beige">
       <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <Eyebrow index="01" className="mb-8">
@@ -21,8 +21,8 @@ export function HomeIntro() {
           />
           <Reveal className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
             <p className="max-w-xl text-lg leading-relaxed text-ink/70">{intro.body}</p>
-            <TextLink href="/about" tone="leaf">
-              Our story
+            <TextLink href="#process" tone="leaf">
+              How we work
             </TextLink>
           </Reveal>
         </div>

@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type TextLinkProps = Omit<ComponentPropsWithoutRef<typeof Link>, "children"> & {
+type TextLinkProps = Omit<ComponentPropsWithoutRef<"a">, "children"> & { href: string } & {
   children: ReactNode;
   /** Visual tone; inherits colour by default. */
   tone?: "inherit" | "leaf" | "lime";
@@ -19,7 +18,7 @@ const tones = {
 /** Inline call-to-action link with an animated underline and arrow. */
 export function TextLink({ children, className, tone = "inherit", arrow = true, ...rest }: TextLinkProps) {
   return (
-    <Link
+    <a
       className={cn(
         "group/tl inline-flex items-center gap-2 font-display text-[0.9375rem] font-medium",
         tones[tone],
@@ -36,6 +35,6 @@ export function TextLink({ children, className, tone = "inherit", arrow = true, 
           className="size-4 transition-transform duration-500 ease-brand group-hover/tl:translate-x-1"
         />
       ) : null}
-    </Link>
+    </a>
   );
 }

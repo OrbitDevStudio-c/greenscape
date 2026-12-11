@@ -156,9 +156,13 @@
   [data-reveal="fade"] {
     transform: none;
   }
+  /* Mask: clip the CHILDREN, never the observed element itself, because
+     IntersectionObserver treats a fully clipped element as invisible. */
   [data-reveal="mask"] {
     opacity: 1;
     transform: none;
+  }
+  [data-reveal="mask"] > * {
     clip-path: inset(100% 0 0 0);
     transition: clip-path 1.2s var(--ease-brand);
     transition-delay: var(--reveal-delay, 0ms);
@@ -166,6 +170,8 @@
   [data-reveal][data-visible="true"] {
     opacity: 1;
     transform: none;
+  }
+  [data-reveal="mask"][data-visible="true"] > * {
     clip-path: inset(0 0 0 0);
   }
 }

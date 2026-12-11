@@ -13,7 +13,7 @@ export function HomeWhyUs() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--spacing-header)+3rem)]">
             <SectionHeading
-              index="05"
+              index="06"
               eyebrow="Why GREENSCAPE"
               title={
                 <>

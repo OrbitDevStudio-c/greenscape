@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Clock } from "lucide-react";
 import { hero } from "@/data/home";
 import { siteConfig } from "@/config/site";
@@ -68,7 +67,7 @@ export function HomeHero() {
               <ButtonLink href="#nursery" variant="accent" size="lg">
                 Explore the nursery
               </ButtonLink>
-              <ButtonLink href="/contact" variant="ghost" size="lg">
+              <ButtonLink href="#contact" variant="ghost" size="lg">
                 Discuss your project
               </ButtonLink>
             </div>
@@ -91,12 +90,12 @@ export function HomeHero() {
                 <Clock className="size-4" aria-hidden="true" />
                 {today.days}: {today.time}
               </p>
-              <Link
-                href="/contact"
+              <a
+                href="#contact"
                 className="mt-5 inline-flex items-center gap-2 font-display text-sm font-medium text-lime hover:underline"
               >
                 Plan a visit
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -112,7 +111,7 @@ export function HomeHero() {
             ))}
           </ul>
           <a
-            href="#intro"
+            href="#about"
             className="group hidden shrink-0 items-center gap-3 text-sm text-beige/75 transition-colors hover:text-beige md:inline-flex"
           >
             Scroll to explore

@@ -1,11 +1,11 @@
-import Link from "next/link";
 import { Clock, Heart, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { footerCompanyNav, footerSolutionGroups, legalNav } from "@/config/navigation";
+import { footerCompanyNav, footerSolutionGroups } from "@/config/navigation";
 import { formatAddress, mailtoUrl, telUrl, whatsappUrl } from "@/lib/utils";
 import { Logo } from "@/components/ui/logo";
 import { ContourPattern } from "@/components/ui/contour-pattern";
 import { CopyrightYear } from "./copyright-year";
+import { LegalLinks } from "./legal-links";
 
 const socialLabels: Record<keyof typeof siteConfig.social, string> = {
   instagram: "Instagram",
@@ -34,9 +34,9 @@ export function SiteFooter() {
       {/* Brand + contact */}
       <div className="container-site grid gap-12 border-b border-line-dark py-16 md:py-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-block rounded-md">
+          <a href="#top" aria-label={`${siteConfig.name}: back to top`} className="inline-block rounded-md">
             <Logo tone="light" showTagline />
-          </Link>
+          </a>
           <p className="mt-6 max-w-md text-[0.9375rem] leading-relaxed text-beige/70">{siteConfig.description}</p>
           {socials.length > 0 ? (
             <ul className="mt-8 flex flex-wrap gap-2" aria-label="Social media">
@@ -103,9 +103,9 @@ export function SiteFooter() {
           <ul className="space-y-3 text-[0.9375rem]">
             {footerCompanyNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={linkClass}>
+                <a href={item.href} className={linkClass}>
                   {item.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
@@ -116,9 +116,9 @@ export function SiteFooter() {
             <ul className="space-y-3 text-[0.9375rem]">
               {group.items.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
+                  <a href={item.href} className={linkClass}>
                     {item.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -153,15 +153,7 @@ export function SiteFooter() {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </p>
-        <ul className="flex gap-6 lg:justify-end">
-          {legalNav.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="transition-colors hover:text-lime">
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <LegalLinks />
       </div>
     </footer>
   );

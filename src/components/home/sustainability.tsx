@@ -19,7 +19,7 @@ export function HomeSustainability() {
 
       <div className="container-site section-y">
         <div className="max-w-3xl">
-          <Eyebrow index="08" tone="dark" className="mb-6">
+          <Eyebrow index="09" tone="dark" className="mb-6">
             {sustainability.eyebrow}
           </Eyebrow>
           <Reveal>
@@ -48,8 +48,8 @@ export function HomeSustainability() {
         </ul>
 
         <div className="mt-14">
-          <ButtonLink href="/sustainability" variant="ghost">
-            Our sustainability approach
+          <ButtonLink href="#contact" variant="ghost">
+            Plan a greener project
           </ButtonLink>
         </div>
       </div>

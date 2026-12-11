@@ -1,11 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { articleCategoryLabels, articleHref, articles } from "@/data/insights";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
-import { TextLink } from "@/components/ui/text-link";
+import { GuideReader } from "./guide-reader";
 import { cn } from "@/lib/utils";
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" });
@@ -14,21 +13,16 @@ const dateFormat = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "sh
 export function HomeInsights() {
   const [lead, ...rest] = articles;
   return (
-    <Section id="insights" tone="paper">
+    <Section id="guides" tone="paper">
       <SectionHeading
-        index="10"
-        eyebrow="Insights"
+        index="11"
+        eyebrow="Plant care guides"
         title={
           <>
-            Notes from the <em>nursery</em> and beyond.
+            Simple care, <em>healthy</em> plants.
           </>
         }
         lead="Practical guidance on plant care, healthy saplings, garden design and smarter growing."
-        aside={
-          <TextLink href="/insights" tone="leaf">
-            All insights
-          </TextLink>
-        }
         className="mb-14"
       />
 
@@ -37,7 +31,7 @@ export function HomeInsights() {
           const isLead = i === 0;
           return (
             <Reveal key={a.slug} delay={i * 120} className={cn(isLead ? "lg:col-span-6 lg:row-span-2" : "lg:col-span-6")}>
-              <Link
+              <a
                 href={articleHref(a.slug)}
                 className={cn("group grid gap-6", !isLead && "sm:grid-cols-[minmax(0,14rem)_1fr] sm:items-center")}
               >
@@ -70,13 +64,15 @@ export function HomeInsights() {
                       className="ml-1 inline size-5 -translate-y-0.5 opacity-0 transition-all duration-500 ease-brand group-hover:translate-x-1 group-hover:opacity-100"
                     />
                   </h3>
-                  {isLead ? <p className="mt-3 max-w-lg text-ink/65">{a.excerpt}</p> : null}
+                  <p className={cn("mt-3 max-w-lg text-ink/65", !isLead && "line-clamp-2 text-[0.9375rem]")}>{a.excerpt}</p>
+                  <span className="label-caps mt-4 inline-flex items-center gap-2 text-leaf-ink">Read the guide <ArrowUpRight aria-hidden="true" className="size-3.5" /></span>
                 </div>
-              </Link>
+              </a>
             </Reveal>
           );
         })}
       </div>
+      <GuideReader />
     </Section>
   );
 }

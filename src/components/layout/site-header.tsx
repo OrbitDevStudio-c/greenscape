@@ -1,18 +1,49 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { headerCta, mainNav } from "@/config/navigation";
-import { cn, isActivePath } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { MobileMenu } from "./mobile-menu";
 
 const ANNOUNCEMENT_KEY = "gs-announcement-dismissed";
 
+/** Scroll-spy: the id of the section currently under the header. */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
+    const visible = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.set(e.target.id, e.boundingClientRect.top);
+          else visible.delete(e.target.id);
+        }
+        // The topmost section crossing the band near the top of the viewport wins.
+        let best: string | null = null;
+        let bestTop = Infinity;
+        for (const [id, top] of visible) {
+          if (top < bestTop) {
+            bestTop = top;
+            best = id;
+          }
+        }
+        setActive(best);
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, [ids]);
+  return active;
+}
+
+const navIds = mainNav.map((item) => item.href.slice(1));
 
 /**
  * Fixed site header.
@@ -21,7 +52,7 @@ const ANNOUNCEMENT_KEY = "gs-announcement-dismissed";
  *  - The announcement bar collapses on scroll and can be dismissed for the session.
  */
 export function SiteHeader() {
-  const pathname = usePathname();
+  const activeId = useActiveSection(navIds);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -29,6 +60,8 @@ export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    // sessionStorage only exists in the browser, so this must run after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (sessionStorage.getItem(ANNOUNCEMENT_KEY) === "1") setAnnouncementOpen(false);
   }, []);
 
@@ -55,16 +88,12 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the menu whenever the route changes (routes stay mounted via <Activity>).
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
   const dismissAnnouncement = useCallback(() => {
     sessionStorage.setItem(ANNOUNCEMENT_KEY, "1");
     setAnnouncementOpen(false);
   }, []);
 
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const solid = scrolled || menuOpen;
   const showAnnouncement = announcementOpen && !scrolled;
 
@@ -92,13 +121,13 @@ export function SiteHeader() {
                 <span aria-hidden="true" className="mr-2 inline-block size-1.5 -translate-y-px rounded-full bg-lime" />
                 {siteConfig.announcement.message}
               </p>
-              <Link
+              <a
                 href={siteConfig.announcement.ctaHref}
                 className="group hidden shrink-0 items-center gap-1.5 font-medium text-lime sm:inline-flex"
               >
                 {siteConfig.announcement.ctaLabel}
                 <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+              </a>
               <button
                 type="button"
                 onClick={dismissAnnouncement}
@@ -121,21 +150,21 @@ export function SiteHeader() {
           )}
         >
           <div className="container-site flex h-(--spacing-header) items-center justify-between gap-6">
-            <Link href="/" aria-label={`${siteConfig.name} home`} className="relative z-10 rounded-md">
+            <a href="#top" aria-label={`${siteConfig.name}: back to top`} className="relative z-10 rounded-md">
               <Logo tone={solid ? "dark" : "light"} priority />
-            </Link>
+            </a>
 
             <nav aria-label="Main" className="hidden xl:block">
               <ul className="flex items-center gap-1">
                 {mainNav.map((item) => {
-                  const active = isActivePath(pathname, item.href);
+                  const active = activeId === item.href.slice(1);
                   return (
                     <li key={item.href}>
-                      <Link
+                      <a
                         href={item.href}
-                        aria-current={active ? "page" : undefined}
+                        aria-current={active ? "location" : undefined}
                         className={cn(
-                          "relative inline-flex h-10 items-center rounded-full px-3.5 font-display text-[0.9375rem] transition-colors duration-300",
+                          "relative inline-flex h-10 items-center rounded-full px-3 font-display text-[0.9375rem] transition-colors duration-300",
                           solid ? "hover:bg-ink/5" : "hover:bg-beige/10",
                           active ? "font-medium" : solid ? "text-ink/75 hover:text-ink" : "text-beige/80 hover:text-beige",
                         )}
@@ -149,7 +178,7 @@ export function SiteHeader() {
                             active ? "scale-100 opacity-100" : "scale-0 opacity-0",
                           )}
                         />
-                      </Link>
+                      </a>
                     </li>
                   );
                 })}
@@ -182,7 +211,7 @@ export function SiteHeader() {
         </div>
       </header>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} pathname={pathname} />
+      <MobileMenu open={menuOpen} onClose={closeMenu} activeId={activeId} />
     </>
   );
 }

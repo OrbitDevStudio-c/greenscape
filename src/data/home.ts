@@ -208,3 +208,52 @@ export const finalCta = {
   lead: "Whether it is a single plant, a garden or a plantation, tell us what you have in mind and we will help you plan it.",
   image: images.fernTexture,
 };
+
+/** Photo gallery (opens in a full-screen viewer). `span` shapes the mosaic. */
+export const gallery: { image: (typeof images)[keyof typeof images]; caption: string; span?: "tall" | "wide" }[] = [
+  { image: images.pottedPlantCollection, caption: "Indoor foliage ready for new homes", span: "wide" },
+  { image: images.fiddleLeafFig, caption: "Fiddle-leaf fig", span: "tall" },
+  { image: images.calatheaLeaves, caption: "Calathea leaf patterns" },
+  { image: images.seedlingTray, caption: "Propagation trays" },
+  { image: images.alliumBorder, caption: "Flowering border planting", span: "tall" },
+  { image: images.snakePlant, caption: "Snake plant, a low-light favourite" },
+  { image: images.gardenPath, caption: "Clipped hedges and roses", span: "wide" },
+  { image: images.succulents, caption: "Succulent rosettes" },
+  { image: images.hangingPothos, caption: "Trailing pothos" },
+  { image: images.raisedBeds, caption: "Raised kitchen-garden beds", span: "wide" },
+  { image: images.cottageGarden, caption: "Layered residential garden", span: "tall" },
+  { image: images.fernTexture, caption: "Fern fronds" },
+];
+
+export const faqs: { question: string; answer: string }[] = [
+  {
+    question: "Can I visit the nursery and choose plants in person?",
+    answer:
+      "Yes. You are welcome to walk the nursery during opening hours. If you let us know what you are looking for, we can set plants aside and have a horticulturist available to help.",
+  },
+  {
+    question: "Do you deliver and plant on site?",
+    answer:
+      "Delivery and on-site planting can be arranged with your order, from a few indoor plants to full landscape and plantation supply.",
+  },
+  {
+    question: "How do I know which plants suit my space?",
+    answer:
+      "Tell us about the light, the space and how much care you can give. We recommend plants that will genuinely thrive there, and every plant leaves with simple care guidance.",
+  },
+  {
+    question: "Do you supply plants in bulk for projects?",
+    answer:
+      "Yes. We plan quantities and dispatch schedules with developers, landscapers, institutions and plantation drives so healthy stock arrives when each site is ready.",
+  },
+  {
+    question: "Do you maintain gardens after they are built?",
+    answer:
+      "We offer scheduled maintenance covering pruning, feeding, pest care, lawn care and seasonal refreshes, so landscapes keep looking as intended.",
+  },
+  {
+    question: "How does a project start?",
+    answer:
+      "With a conversation. Share your idea through the form below or on WhatsApp, and we will arrange a consultation and, where needed, a site visit.",
+  },
+];

@@ -9,7 +9,7 @@ export function HomeTestimonials() {
     <Section id="testimonials" tone="ink" className="overflow-hidden">
       <ContourPattern className="text-sage opacity-[0.06]" />
       <div className="mb-14 flex flex-wrap items-center justify-between gap-4">
-        <Eyebrow index="09" tone="dark">
+        <Eyebrow index="10" tone="dark">
           Client voices
         </Eyebrow>
         <p className="text-sm text-sage">Sample testimonials shown for demonstration.</p>

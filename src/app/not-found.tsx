@@ -24,7 +24,7 @@ export default function NotFound() {
       <ButtonLink href="/" variant="accent" size="lg">
         Back to home
       </ButtonLink>
-      <ButtonLink href="/contact" variant="ghost" size="lg">
+      <ButtonLink href="/#contact" variant="ghost" size="lg">
         Contact our team
       </ButtonLink>
     </PageHero>

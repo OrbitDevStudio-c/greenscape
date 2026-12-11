@@ -87,7 +87,7 @@ export function HomeInnovation() {
       <div className="grid items-center gap-16 lg:grid-cols-2">
         <div>
           <SectionHeading
-            index="06"
+            index="07"
             eyebrow={innovation.eyebrow}
             tone="dark"
             title={<RichText text={innovation.title} />}
@@ -122,8 +122,8 @@ export function HomeInnovation() {
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           {innovation.disclaimer}
         </p>
-        <TextLink href="/innovation" tone="lime" className="shrink-0">
-          Explore innovation
+        <TextLink href="#contact" tone="lime" className="shrink-0">
+          Talk to our green-tech team
         </TextLink>
       </div>
     </Section>

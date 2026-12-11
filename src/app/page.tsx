@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { finalCta } from "@/data/home";
 import { HomeHero } from "@/components/home/hero";
 import { PlantTicker } from "@/components/home/plant-ticker";
 import { HomeIntro } from "@/components/home/intro";
@@ -14,7 +13,9 @@ import { HomeSustainability } from "@/components/home/sustainability";
 import { HomeFacts } from "@/components/home/facts";
 import { HomeTestimonials } from "@/components/home/testimonials-section";
 import { HomeInsights } from "@/components/home/insights";
-import { CtaBanner } from "@/components/sections/cta-banner";
+import { HomeGallery } from "@/components/home/gallery-section";
+import { HomeFaq } from "@/components/home/faq";
+import { HomeContact } from "@/components/home/contact";
 
 export const metadata: Metadata = {
   title: { absolute: `${siteConfig.name}: Plant Nursery, Landscape Design & Green Solutions` },
@@ -30,6 +31,7 @@ export default function HomePage() {
       <HomeIntro />
       <HomeNursery />
       <HomeServices />
+      <HomeGallery />
       <HomeProjects />
       <HomeWhyUs />
       <HomeInnovation />
@@ -38,12 +40,8 @@ export default function HomePage() {
       <HomeFacts />
       <HomeTestimonials />
       <HomeInsights />
-      <CtaBanner
-        title={finalCta.title}
-        lead={finalCta.lead}
-        image={finalCta.image}
-        secondary={{ label: "Explore the nursery", href: "#nursery" }}
-      />
+      <HomeFaq />
+      <HomeContact />
     </>
   );
 }

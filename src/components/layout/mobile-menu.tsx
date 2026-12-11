@@ -1,27 +1,33 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { Mail, MessageCircle, Phone, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { headerCta, mainNav } from "@/config/navigation";
-import { cn, isActivePath, mailtoUrl, telUrl, whatsappUrl } from "@/lib/utils";
+import { cn, mailtoUrl, telUrl, whatsappUrl } from "@/lib/utils";
+import { scrollToSection } from "@/lib/hash";
 import { Logo } from "@/components/ui/logo";
-import { ButtonLink } from "@/components/ui/button";
 import { ContourPattern } from "@/components/ui/contour-pattern";
 
 interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
-  pathname: string;
+  activeId: string | null;
 }
 
 /**
  * Full-screen navigation built on the native <dialog> element, which
  * provides focus trapping, Escape-to-close and an inert background.
  */
-export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, activeId }: MobileMenuProps) {
   const ref = useRef<HTMLDialogElement>(null);
+
+  // Close first (releases the scroll lock), then glide to the section.
+  const go = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    onClose();
+    requestAnimationFrame(() => scrollToSection(id));
+  };
 
   useEffect(() => {
     const dialog = ref.current;
@@ -58,9 +64,9 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
       <ContourPattern className="text-sage opacity-[0.08]" />
       <div className="container-site flex min-h-full flex-col">
         <div className="flex h-(--spacing-header) shrink-0 items-center justify-between">
-          <Link href="/" onClick={onClose} aria-label={`${siteConfig.name} home`} className="rounded-md">
+          <a href="#top" onClick={(e) => go(e, "top")} aria-label={`${siteConfig.name}: back to top`} className="rounded-md">
             <Logo tone="light" />
-          </Link>
+          </a>
           <button
             type="button"
             onClick={onClose}
@@ -73,18 +79,18 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
 
         <nav aria-label="Mobile" className="flex-1 py-8">
           <ul className="border-t border-line-dark">
-            {[{ label: "Home", href: "/" }, ...mainNav].map((item, i) => {
-              const active = isActivePath(pathname, item.href);
+            {[{ label: "Home", href: "#top" }, ...mainNav].map((item, i) => {
+              const active = activeId === item.href.slice(1);
               return (
                 <li
                   key={item.href}
                   className={cn("border-b border-line-dark", open && "animate-rise-in")}
                   style={{ animationDelay: `${60 + i * 45}ms` }}
                 >
-                  <Link
+                  <a
                     href={item.href}
-                    onClick={onClose}
-                    aria-current={active ? "page" : undefined}
+                    onClick={(e) => go(e, item.href.slice(1))}
+                    aria-current={active ? "location" : undefined}
                     className="group flex items-baseline gap-5 py-4"
                   >
                     <span aria-hidden="true" className="label-caps w-6 text-sage/70">{String(i + 1).padStart(2, "0")}</span>
@@ -96,7 +102,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                     >
                       {item.label}
                     </span>
-                  </Link>
+                  </a>
                 </li>
               );
             })}
@@ -104,9 +110,13 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         </nav>
 
         <div className="shrink-0 space-y-6 pb-10">
-          <ButtonLink href={headerCta.href} onClick={onClose} variant="accent" size="lg" className="w-full sm:w-auto">
+          <a
+            href={headerCta.href}
+            onClick={(e) => go(e, headerCta.href.slice(1))}
+            className="flex h-14 w-full items-center justify-center rounded-full bg-lime font-display font-medium text-ink transition-colors hover:bg-lime-soft sm:w-auto sm:px-8"
+          >
             {headerCta.label}
-          </ButtonLink>
+          </a>
           <ul className="grid gap-3 text-sm text-beige/75 sm:grid-cols-3">
             <li>
               <a href={telUrl()} className="inline-flex items-center gap-2 hover:text-lime">

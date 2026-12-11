@@ -56,6 +56,8 @@ export interface SolutionSummary {
   title: string;
   summary: string;
   image: ImageAsset;
+  /** Key points shown in the in-page detail panel. */
+  highlights: string[];
 }
 
 /** Full solution page content (Phase 5). */
@@ -98,6 +100,8 @@ export interface ProjectSummary {
   location: string;
   summary: string;
   cover: ImageAsset;
+  /** Key design ideas shown in the in-page detail panel. */
+  highlights: string[];
   /** Demonstration projects are always labelled "Concept project" in the UI. */
   isSample: boolean;
 }
@@ -134,13 +138,15 @@ export interface ArticleSummary {
   publishedAt: string;
   readingMinutes: number;
   cover: ImageAsset;
+  /** Short article body shown in the in-page reader. */
+  body: ArticleBlock[];
 }
+
+export type ArticleBlock = { type: "p"; text: string } | { type: "h3"; text: string } | { type: "ul"; items: string[] };
 
 /** Full article content (Phase 8). */
 export interface Article extends ArticleSummary {
   author: string;
-  /** Body as simple blocks to keep content portable. */
-  body: ({ type: "p"; text: string } | { type: "h2"; text: string } | { type: "ul"; items: string[] })[];
   featured?: boolean;
 }
 
